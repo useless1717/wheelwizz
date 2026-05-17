@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WheelWizz – Professional Drivers in Jaipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #0a0f1d;
+  --card: #1f2937;
+  --accent: #ff0000;
+  --text: #ffffff;
+  --muted: #94a3b8;
+  --primary-blue: #4da6ff;
+  --light-card: #f8fafc;
+  --dark-text: #1e293b;
+  --light-bg: #0f172a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+/* Header */
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 5%; max-width: 1400px; margin: 0 auto;
+}
+.logo { font-size: 32px; font-weight: 700; }
+.nav { display: flex; gap: 30px; align-items: center; }
+.nav a { color: var(--text); text-decoration: none; font-size: 16px; transition: color 0.3s; }
+.nav a:hover { color: var(--primary-blue); }
+.services-dropdown { position: relative; }
+.dropbtn { background: none; border: none; color: var(--text); font-size: 16px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.dropdown-content { display: none; position: absolute; background: var(--card); min-width: 200px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-radius: 12px; top: 100%; left: 50%; transform: translateX(-50%); overflow: hidden; opacity: 0; visibility: hidden; transition: all 0.3s; }
+.dropdown-content a { padding: 14px 20px; display: block; color: #fff; }
+.dropdown-content a:hover { background: #34495e; }
+.services-dropdown:hover .dropdown-content { display: block; opacity: 1; visibility: visible; }
+.contact { display: flex; align-items: center; gap: 15px; font-size: 17px; }
+.phone-icon { background: #2c3e50; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+.login-button { background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600; }
+/* Hero */
+.hero { padding: 100px 5%; text-align: center; max-width: 900px; margin: 0 auto; }
+.title { font-size: 62px; font-weight: 300; line-height: 1.1; margin-bottom: 24px; }
+.title span { color: var(--accent); font-weight: 700; }
+.description { font-size: 19px; color: var(--muted); max-width: 700px; margin: 0 auto 24px; }
+.location { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--primary-blue); font-size: 17px; margin-bottom: 40px; }
+.form { max-width: 560px; margin: 0 auto; }
+.trip-types { display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.trip-type { background: var(--card); color: #fff; border: none; padding: 12px 28px; border-radius: 30px; cursor: pointer; font-size: 16px; transition: all 0.3s; }
+.trip-type.active, .trip-type:hover { background: var(--accent); }
+.datetime, .duration { background: var(--card); padding: 16px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+.duration.hidden { opacity: 0; height: 0; padding: 0; margin: 0; overflow: hidden; transition: all 0.4s ease; }
+.datetime input, .duration input { background: #34495e; border: none; color: #fff; padding: 12px; border-radius: 12px; flex: 1; max-width: 200px; }
+.book-button { width: 100%; background: var(--accent); color: #fff; border: none; padding: 18px; border-radius: 30px; font-size: 19px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+.book-button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,0,0,0.3); }
+/* Why Choose */
+.why-section { padding: 120px 5%; background: var(--card); text-align: center; }
+.why-title { font-size: 48px; font-weight: 700; margin-bottom: 20px; color: #fff; }
+.why-subtitle { font-size: 20px; color: var(--muted); max-width: 800px; margin: 0 auto 60px; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.feature-card { background: var(--light-card); padding: 40px 20px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.3s; }
+.feature-card:hover { transform: translateY(-10px); }
+.feature-icon { font-size: 50px; margin-bottom: 20px; color: var(--dark-text); }
+.feature-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; color: var(--dark-text); }
+.feature-desc { font-size: 16px; color: #64748b; line-height: 1.6; }
+/* Pricing */
+.pricing-section { padding: 120px 5%; background: var(--light-bg); text-align: center; }
+.pricing-title { font-size: 48px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+.pricing-subtitle { font-size: 20px; color: var(--muted); margin-bottom: 60px; }
+.pricing-grid { display: flex; gap: 30px; overflow-x: auto; padding: 20px 0; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.pricing-grid::-webkit-scrollbar { display: none; }
+.pricing-grid { -ms-overflow-style: none; scrollbar-width: none; }
+.pricing-card { flex: 0 0 320px; background: #1e293b; border-radius: 24px; padding: 32px 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); transition: transform 0.4s; scroll-snap-align: center; }
+.pricing-card:hover { transform: translateY(-12px); }
+.pricing-badge { display: inline-block; padding: 8px 20px; border-radius: 50px; font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.badge-pink { background: rgba(255,105,180,0.2); color: #ff69b4; }
+.badge-blue { background: rgba(59,130,246,0.2); color: #60a5fa; }
+.badge-green { background: rgba(34,197,94,0.2); color: #86efac; }
+.badge-yellow { background: rgba(251,191,36,0.2); color: #fbbf24; }
+.pricing-card-title { font-size: 24px; font-weight: 700; color: #fff; margin: 16px 0; }
+.pricing-details { text-align: left; color: #cbd5e1; font-size: 15px; }
+.pricing-details li { margin-bottom: 12px; position: relative; padding-left: 24px; }
+.pricing-details li::before { content: '>'; color: var(--accent); position: absolute; left: 0; font-weight: bold; }
+/* WhatsApp Float */
+.whatsapp-float {
+  position: fixed; bottom: 30px; right: 30px; width: 64px; height: 64px;
+  background: #25D366; border-radius: 50%; display: grid; place-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4); z-index: 1000; transition: transform 0.3s;
+}
+.whatsapp-float:hover { transform: scale(1.15); }
+.whatsapp-float i { font-size: 36px; color: white; }
+/* Modal */
+.modal {
+  display: none;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  align-items: center; justify-content: center;
+  z-index: 2000;
+}
+.modal-content {
+  background: var(--card);
+  padding: 40px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  animation: modalFadeIn 0.4s ease;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.close-modal {
+  position: absolute; top: 15px; right: 20px;
+  font-size: 28px; color: var(--muted); cursor: pointer;
+}
+.modal h2 {
+  text-align: center; margin-bottom: 24px; font-size: 28px; color: #fff;
+}
+.modal input {
+  width: 100%; padding: 14px; margin-bottom: 16px;
+  background: #34495e; border: none; border-radius: 12px;
+  color: #fff; font-size: 16px;
+}
+.modal input::placeholder { color: #94a3b8; }
+.modal .book-now-btn {
+  width: 100%; background: var(--accent); color: #fff;
+  border: none; padding: 16px; border-radius: 30px;
+  font-size: 18px; font-weight: 600; cursor: pointer;
+}
+.modal .book-now-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255,0,0,0.3);
+}
+@media (max-width: 768px) {
+  .title, .why-title, .pricing-title { font-size: 38px; }
+  .pricing-grid { gap: 20px; padding: 20px 5%; }
+  .pricing-card { flex: 0 0 280px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">WheelWizz</div>
+  <nav class="nav">
+    <a href="#">How It Works</a>
+    <a href="#">FAQ</a>
+    <div class="services-dropdown">
+      <button class="dropbtn">Services <i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-content">
+        <a href="#">Personal Driver</a>
+        <a href="#">Hire a Driver</a>
+        <a href="#">Designated Driver</a>
+        <a href="#">Private Driver</a>
+      </div>
+    </div>
+    <a href="#">For Business</a>
+    <a href="#">Become a Driver</a>
+  </nav>
+  <div class="contact">
+    <div class="phone-icon"><i class="fas fa-phone"></i></div>
+    <span>+91 82997 08299</span>
+    <button class="login-button">Login</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 class="title">Transform Stressful<br>Drives Into <span>Productive</span><br>Time</h1>
+  <p class="description">Professional drivers in your own vehicle. Reclaim your time, reduce stress, and arrive refreshed while we handle the road.</p>
+  <div class="location"><i class="fas fa-map-marker-alt"></i> Available in Rajasthan, Jaipur</div>
+  <form class="form" id="bookingForm">
+    <div class="trip-types">
+      <button type="button" class="trip-type active" onclick="selectTripType('round')">Round Trip</button>
+      <button type="button" class="trip-type" onclick="selectTripType('oneway')">One-way</button>
+      <button type="button" class="trip-type" onclick="selectTripType('airport')">Airport Transfer</button>
+    </div>
+    <div class="datetime">
+      <i class="far fa-calendar-alt"></i>
+      <input type="date" id="bookingDate" required>
+      <i class="far fa-clock"></i>
+      <input type="time" id="bookingTime" required>
+    </div>
+    <div class="duration hidden" id="durationField">
+      <input type="number" id="durationHours" min="1" value="4" required> hours
+    </div>
+    <button type="submit" class="book-button">Book a Driver Now</button>
+  </form>
+</section>
+
+<!-- Other sections (Why, Pricing) remain unchanged -->
+<section class="why-section">
+  <h2 class="why-title">Why Hire Driver From WheelWizz?</h2>
+  <p class="why-subtitle">We want to make every ride safe so that you can enjoy your journey and make every journey worthwhile.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3 class="feature-title">SAFE & SECURE</h3>
+      <p class="feature-desc">All drivers have been verified and police has also verified them.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-phone-volume"></i></div>
+      <h3 class="feature-title">CALL SUPPORT</h3>
+      <p class="feature-desc">You can contact us on call without any lengthy process.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-headset"></i></div>
+      <h3 class="feature-title">ON CALL BOOKING</h3>
+      <p class="feature-desc">You can book a driver on call without downloading any app.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+      <h3 class="feature-title">ALL PAYMENTS MODE</h3>
+      <p class="feature-desc">We accept payment through all types of payment methods, including net banking, UPI, card, and cash.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-ban"></i></div>
+      <h3 class="feature-title">NO HIDDEN CHARGES</h3>
+      <p class="feature-desc">We do not charge any hidden charges; whatever is mentioned in our price table is our final amount.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-clock"></i></div>
+      <h3 class="feature-title">24×7 AVAILABLE DRIVER</h3>
+      <p class="feature-desc">We provide drivers all the time as per your requirement. You can hire drivers 24×7.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <h2 class="pricing-title">Our Pricing</h2>
+  <p class="pricing-subtitle">WheelWizz Service Charges – Transparent & Affordable</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <span class="pricing-badge badge-pink">10% Discount**</span>
+      <h3 class="pricing-card-title">Local / Out City Trip</h3>
+      <div class="pricing-details">
+        <ul>
+          <li>First 1–4 Hours: ₹149/hr*</li>
+          <li>Next 4–8 Hours: ₹99/hr*</li>
+          <li>Next 8–12 Hours: ₹59/hr*</li>
+          <li>Additional Hours: ₹49/hr*</li>
+          <li>Minimum 4 hours apply</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pricing-card">
+      <span class="pricing-badge badge-blue">10% Discount**</span>
+      <h3 class="pricing-card-title">Multi Days Trip</h3>
+      <div class="pricing-details">
+        <ul>
+          <li>₹1200 per Day*</li>
+          <li>Minimum 2 days</li>
+          <li>Night charges apply after midnight</li>
+          <li>Meals & stay by customer</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pricing-card">
+      <span class="pricing-badge badge-green">Drop Ride Driver</span>
+      <h3 class="pricing-card-title">One Way Drop</h3>
+      <div class="pricing-details">
+        <ul>
+          <li>0–140 km: ₹1100 Fixed</li>
+          <li>141–290 km: ₹1100 + ₹8/km</li>
+          <li>291+ km: ₹1100 + ₹8×150 + ₹7/km</li>
+          <li>All inclusive – no extra charges</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pricing-card">
+      <span class="pricing-badge badge-yellow">Outstation Trip</span>
+      <h3 class="pricing-card-title">Outstation / Long Distance</h3>
+      <div class="pricing-details">
+        <ul>
+          <li>₹15 per km (all inclusive)</li>
+          <li>Minimum 250–400 km per day</li>
+          <li>Driver allowance ₹300–500/day</li>
+          <li>Includes tolls & state taxes*</li>
+          <li>Multi-day packages available</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/918299708299?text=Hi%20WheelWizz%2C%20I%20want%20to%20book%20a%20driver!" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+    <h2>Complete Your Booking</h2>
+    <form id="bookingDetailsForm">
+      <input type="text" id="firstName" placeholder="First Name" required>
+      <input type="text" id="lastName" placeholder="Last Name" required>
+      <input type="email" id="userEmail" placeholder="Email Address" required>
+      <input type="tel" id="userPhone" placeholder="Phone Number" required>
+      <button type="submit" class="book-now-btn">Book Now</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Booking data storage
+const bookingData = {
+  tripType: 'Round Trip',
+  date: '',
+  time: '',
+  duration: ''
+};
+
+// Trip type selection
+function selectTripType(type) {
+  document.querySelectorAll('.trip-type').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const types = {
+    'round': 'Round Trip',
+    'oneway': 'One-way',
+    'airport': 'Airport Transfer'
+  };
+  bookingData.tripType = types[type];
+
+  const durationField = document.getElementById('durationField');
+  if (type === 'round') {
+    durationField.classList.remove('hidden');
+  } else {
+    durationField.classList.add('hidden');
+    bookingData.duration = '';
+  }
+}
+
+// Update duration when changed
+document.getElementById('durationHours')?.addEventListener('input', (e) => {
+  if (!document.getElementById('durationField').classList.contains('hidden')) {
+    bookingData.duration = e.target.value + ' hours';
+  }
+});
+
+// Main booking form submission
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const date = document.getElementById('bookingDate').value;
+  const time = document.getElementById('bookingTime').value;
+
+  if (!date || !time) {
+    alert('Please select both date and time.');
+    return;
+  }
+
+  bookingData.date = date;
+  bookingData.time = time;
+
+  // Open modal
+  document.getElementById('bookingModal').style.display = 'flex';
+});
+
+// Close modal
+function closeBookingModal() {
+  document.getElementById('bookingModal').style.display = 'none';
+}
+
+// Final submission - trigger email
+document.getElementById('bookingDetailsForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('userEmail').value.trim();
+  const phone = document.getElementById('userPhone').value.trim();
+
+  if (!firstName || !lastName || !email || !phone) {
+    alert('Please fill all fields.');
+    return;
+  }
+
+  // Format date beautifully
+  const dateObj = new Date(bookingData.date);
+  const formattedDate = dateObj.toLocaleDateString('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+
+  const subject = `New Driver Booking - ${firstName} ${lastName}`;
+
+  const body = `New Booking Request%0D%0A%0D%0A
+Customer Details:%0D%0A
+• Name: ${firstName} ${lastName}%0D%0A
+• Email: ${email}%0D%0A
+• Phone: ${phone}%0D%0A%0D%0A
+Trip Details:%0D%0A
+• Type: ${bookingData.tripType}%0D%0A
+• Date: ${formattedDate}%0D%0A
+• Time: ${bookingData.time}%0D%0A
+${bookingData.duration ? '• Duration: ' + bookingData.duration + '%0D%0A' : ''}%0D%0A
+Please contact the customer soon to confirm.%0D%0A
+— WheelWizz Auto Booking`;
+
+  // CHANGE THIS TO YOUR ACTUAL EMAIL
+  const yourEmail = "wheelwizzzz@gmail.com"; 
+
+  const mailtoLink = `mailto:${yourEmail}?subject=${subject}&body=${body}`;
+  window.location.href = mailtoLink;
+
+  alert('Opening your email app to send the booking request. Please click Send!');
+
+  closeBookingModal();
+  document.getElementById('bookingDetailsForm').reset();
+});
+
+// Close modal on outside click
+window.addEventListener('click', (e) => {
+  const modal = document.getElementById('bookingModal');
+  if (e.target === modal) closeBookingModal();
+});
+
+// Set minimum date to today
+document.getElementById('bookingDate').min = new Date().toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
