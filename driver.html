@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WheelWizz Driver Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--light-bg)}
+.driver-header{background:var(--card);padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
+.driver-header h2{font-size:24px;color:#fff}
+.logout-btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600}
+.driver-panel{max-width:1200px;margin:32px auto;padding:0 5%}
+.driver-panel h2{font-size:32px;margin-bottom:24px;color:#fff}
+.requests-container{display:grid;gap:24px}
+.request-card{background:var(--card);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.2);border-left:4px solid var(--accent)}
+.request-header{display:grid;grid-template-columns:1fr auto;gap:16px;margin-bottom:20px;align-items:start}
+.request-id{color:var(--muted);font-size:13px}
+.request-trip{font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.request-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.request-row{display:flex;flex-direction:column}
+.request-row span:first-child{color:var(--muted);font-size:13px;margin-bottom:4px}
+.request-row span:last-child{color:#fff;font-size:15px;font-weight:500}
+.passenger-contact{background:rgba(77,166,255,.1);border:1px solid var(--primary-blue);border-radius:12px;padding:16px;margin-bottom:20px}
+.passenger-contact p{color:#fff;margin-bottom:8px;font-size:14px}
+.passenger-contact p strong{color:var(--primary-blue)}
+.request-actions{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.quote-input{background:#34495e;border:1px solid #475569;border-radius:8px;padding:10px 14px;color:#fff;font-size:14px}
+.quote-input::placeholder{color:#94a3b8}
+.action-btn{padding:10px 16px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-quote{background:var(--primary-blue);color:#fff}
+.btn-quote:hover{opacity:.9}
+.btn-reject{background:#ef4444;color:#fff}
+.btn-reject:hover{opacity:.9}
+.status-badge{display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.status-pending{background:rgba(251,191,36,.2);color:#fbbf24}
+.status-quoted{background:rgba(59,130,246,.2);color:#60a5fa}
+.status-accepted{background:rgba(34,197,94,.2);color:#86efac}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state i{font-size:64px;margin-bottom:16px;opacity:.5}
+</style>
+</head>
+<body>
+<div class="driver-header hidden" id="driverHeader">
+  <h2>Driver Requests</h2>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+<section class="driver-panel hidden" id="driverArea">
+  <h2>Driver Login</h2>
+  <form id="driverLoginForm" style="max-width:480px;margin:0 auto">
+    <div style="background:var(--card);border-radius:24px;padding:48px 32px;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+      <div style="text-align:center;margin-bottom:32px">
+        <h1 style="font-size:32px;margin-bottom:8px;color:#fff">Driver Portal</h1>
+        <p style="color:var(--muted);font-size:15px">Access your booking requests</p>
+      </div>
+      <div style="margin-bottom:20px">
+        <label style="display:block;margin-bottom:8px;color:#fff;font-size:14px;font-weight:500">Email Address</label>
+        <input type="email" id="driverEmail" placeholder="your@email.com" required style="width:100%;padding:14px;background:#34495e;border:1px solid #475569;border-radius:12px;color:#fff;font-size:15px">
+      </div>
+      <div style="margin-bottom:20px">
+        <label style="display:block;margin-bottom:8px;color:#fff;font-size:14px;font-weight:500">Password</label>
+        <input type="password" id="driverPassword" placeholder="Enter your password" required style="width:100%;padding:14px;background:#34495e;border:1px solid #475569;border-radius:12px;color:#fff;font-size:15px">
+      </div>
+      <button type="submit" style="width:100%;background:var(--accent);color:#fff;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer">Login as Driver</button>
+      <p style="text-align:center;margin-top:24px;color:var(--muted);font-size:14px">Don't have an account? <a href="register.html" style="color:var(--primary-blue);text-decoration:none">Register here</a></p>
+    </div>
+  </form>
+</section>
+<section class="driver-panel" id="driverHeader2" style="display:none">
+  <div id="requestsContainer" class="requests-container"></div>
+</section>
+<script src="driver.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+create database if not exists wheelwizz;
+use wheelwizz;
+create table if not exists users (id int auto_increment primary key,email varchar(255) not null unique,password_hash varchar(255) not null,role enum('passenger','driver') not null default 'passenger',name varchar(255));
+create table if not exists bookings (id int auto_increment primary key,passenger_id int not null,driver_id int null,trip_type varchar(50),booking_date date,booking_time time,duration varchar(50),passenger_name varchar(255),passenger_email varchar(255),passenger_phone varchar(50),driver_quote decimal(10,2) null,status enum('pending','quoted','rejected','accepted','cancelled') default 'pending',created_at timestamp default current_timestamp,updated_at timestamp default current_timestamp on update current_timestamp,foreign key (passenger_id) references users(id),foreign key (driver_id) references users(id));
+insert ignore into users (email,password_hash,role,name) values ('user@wheelwizz.com','$2a$10$Qo1Mg/EsxLzQy7Qax1em6unUb5Ta7ETzqu1yf2Ee0Z6K5Cl8nsuk2','passenger','WheelWizz Passenger');
+insert ignore into users (email,password_hash,role,name) values ('driver@wheelwizz.com','$2a$10$Qo1Mg/EsxLzQy7Qax1em6unUb5Ta7ETzqu1yf2Ee0Z6K5Cl8nsuk2','driver','WheelWizz Driver');
